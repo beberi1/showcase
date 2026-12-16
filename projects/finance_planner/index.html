@@ -193,6 +193,10 @@
             flex-shrink: 0;
         }
 
+        .header-nav-group {
+            display: contents;
+        }
+
         #save-status {
             font-size: 0.85em;
             color: #aaa;
@@ -768,10 +772,15 @@
         /* --- MOBILE RESPONSIVENESS --- */
         @media (max-width: 768px) {
             header {
-                flex-direction: column;
-                align-items: stretch;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
                 gap: 8px;
-                padding: 10px 12px;
+                padding: 8px 10px;
+                max-height: 45vh;
+                overflow-y: auto;
+                box-sizing: border-box;
             }
 
             header h1 {
@@ -779,23 +788,85 @@
                 text-align: center;
             }
 
-            header>div {
-                width: 100%;
+            header .header-year-group {
+                width: auto !important;
                 display: flex;
-                gap: 6px;
-                flex-wrap: wrap;
-                justify-content: center;
+                align-items: center;
+                gap: 6px !important;
+                font-size: 1.05em !important;
                 margin: 0 !important;
-                border: none !important;
-                padding: 0 !important;
             }
 
-            header button {
-                flex: 1 1 calc(33.333% - 6px);
-                min-height: 40px;
-                padding: 6px 8px;
-                font-size: 0.8em;
+            header .header-year-group button {
+                flex: 0 0 auto;
+                min-height: 36px;
+                padding: 6px 12px;
+                font-size: 0.85em;
+            }
+
+            header .header-undo-group {
+                width: auto !important;
+                display: flex;
+                align-items: center;
+                gap: 6px !important;
+                margin: 0 0 0 auto !important;
+            }
+
+            header .header-undo-group button {
+                flex: 0 0 auto;
+                min-height: 36px;
+                padding: 6px 10px !important;
+                font-size: 0.8em !important;
+            }
+
+            header .header-nav-group {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                width: 100%;
+                margin: 0 !important;
+            }
+
+            header .header-nav-group button {
+                flex: 1 1 auto;
+                min-width: 0;
+                min-height: 36px;
+                padding: 6px 10px;
+                font-size: 0.82em;
+                margin: 0 !important;
                 white-space: nowrap;
+            }
+
+            header .header-actions-group {
+                width: 100% !important;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6px !important;
+                margin: 0 !important;
+            }
+
+            header .header-actions-group button {
+                flex: 1 1 auto;
+                min-height: 36px;
+                padding: 6px 10px;
+                font-size: 0.82em;
+                white-space: nowrap;
+            }
+
+            header .header-actions-group .header-hide-btn {
+                flex: 0 0 auto;
+            }
+
+            header #uploadStatusBadge {
+                font-size: 0.74em;
+                padding: 3px 8px;
+            }
+
+            header #save-status {
+                margin-left: 0;
+                font-size: 0.75em;
             }
 
             #board.board-grid {
@@ -804,16 +875,25 @@
 
             .month-col {
                 min-width: 100%;
+                box-sizing: border-box;
             }
 
             #bottomSections {
                 grid-template-columns: 1fr;
             }
 
+            .piggy-card-controls {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px !important;
+            }
+
             /* Dedicated Month View Responsive Layout */
             .page-header {
-                padding: 12px 14px;
-                gap: 10px;
+                padding: 10px 12px;
+                gap: 8px;
                 flex-direction: column;
                 align-items: stretch;
             }
@@ -826,8 +906,14 @@
                 width: 100%;
             }
 
+            .page-header>div:first-child button {
+                min-height: 36px;
+                padding: 6px 10px;
+                font-size: 0.85em;
+            }
+
             .page-header h2#pageMonthTitle {
-                font-size: 1.15em !important;
+                font-size: 1.1em !important;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -855,23 +941,23 @@
 
             #salaryOverrideContainer input {
                 width: 90px !important;
-                min-height: 38px !important;
-                padding: 6px 8px !important;
+                min-height: 36px !important;
+                padding: 5px 8px !important;
                 font-size: 16px !important;
             }
 
             .page-header select#pageSort {
-                min-height: 38px;
-                padding: 6px 8px;
+                min-height: 36px;
+                padding: 5px 8px;
                 font-size: 0.85em;
                 flex: 1;
                 min-width: 120px;
             }
 
             #pageSummaryBar {
-                padding: 10px 14px;
-                font-size: 0.88em;
-                gap: 8px;
+                padding: 8px 12px;
+                font-size: 0.85em;
+                gap: 4px;
                 flex-direction: column;
                 align-items: flex-start;
             }
@@ -898,17 +984,20 @@
             .page-item-card input[type="text"],
             .page-item-card select {
                 font-size: 16px !important;
+                min-width: 0;
             }
 
             /* Add Entry Slider / Drawer */
             .page-footer {
                 padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px)) 14px;
                 gap: 10px;
-                max-height: 65vh;
+                max-height: 62vh;
+                min-height: 0;
                 overflow-y: auto;
                 border-top-left-radius: 14px;
                 border-top-right-radius: 14px;
                 box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45);
+                box-sizing: border-box;
             }
 
             .resizer-bar {
@@ -930,6 +1019,7 @@
 
             .large-inputs input#itemName {
                 width: 100% !important;
+                min-width: 0 !important;
                 min-height: 42px;
                 font-size: 16px !important;
             }
@@ -1014,10 +1104,33 @@
 
             .modal {
                 width: 95% !important;
+                min-width: 0 !important;
                 max-width: 95% !important;
                 padding: 14px !important;
-                max-height: 85vh !important;
+                max-height: 88vh !important;
                 border-radius: 10px;
+                box-sizing: border-box !important;
+                overflow-y: auto;
+            }
+
+            .modal input,
+            .modal select,
+            .modal textarea {
+                max-width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+            }
+
+            .loan-form-row {
+                flex-wrap: wrap;
+            }
+
+            .loan-form-row > div {
+                min-width: 140px;
+            }
+
+            #subscriptionsListContainer {
+                min-height: 140px;
             }
 
             .dash-item {
@@ -1030,21 +1143,26 @@
                 font-size: 0.85em;
             }
 
-            select, input[type="text"], input[type="number"] {
+            select, input[type="text"], input[type="number"], input[type="date"], textarea {
                 min-height: 40px;
                 font-size: 16px;
+            }
+
+            #dashScrollWrapper {
+                padding: 12px 10px 76px 10px;
+                gap: 20px;
             }
         }
 
         /* Extra small devices (phones under 480px) */
         @media (max-width: 480px) {
-            header button {
+            header .header-nav-group button {
                 flex: 1 1 calc(50% - 6px);
                 font-size: 0.78em;
             }
 
             .page-header h2#pageMonthTitle {
-                font-size: 1.05em !important;
+                font-size: 1.02em !important;
             }
 
             .footer-title-bar {
@@ -1057,7 +1175,7 @@
             }
 
             #dashScrollWrapper {
-                padding: 10px 8px;
+                padding: 10px 8px 74px 8px;
                 gap: 16px;
             }
         }
@@ -1634,9 +1752,17 @@
             }
             .analytics-sidebar {
                 width: 100% !important;
+                min-width: 0 !important;
                 max-width: none !important;
                 border-right: none !important;
                 border-bottom: 1px solid var(--border);
+                box-sizing: border-box;
+                overflow-y: visible;
+                padding: 14px;
+            }
+            .analytics-main {
+                overflow-y: visible;
+                padding: 14px;
             }
         }
 
@@ -2082,6 +2208,8 @@
             .month-tag-budgets-container {
                 margin: 10px 10px 0 10px;
                 padding: 12px;
+                max-height: 28vh;
+                overflow-y: auto;
             }
             .tag-budgets-grid {
                 grid-template-columns: 1fr !important;
@@ -2096,6 +2224,14 @@
                 padding: 10px 12px;
                 margin-bottom: 15px;
             }
+            .analytics-chart-card {
+                padding: 14px;
+            }
+            .app-toast {
+                max-width: 90vw;
+                white-space: normal;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -2103,34 +2239,43 @@
 <body data-theme="dark">
 
     <div id="dashboardView">
-        <header>
-            <div style="display:flex; align-items:center; gap: 10px; font-size: 1.2em;">
+        <header id="mainHeader">
+            <div class="header-year-group" style="display:flex; align-items:center; gap: 10px; font-size: 1.2em;">
                 <button onclick="changeYear(-1)">◀</button>
                 <strong id="yearDisplay"></strong>
                 <button onclick="changeYear(1)">▶</button>
             </div>
 
             <!-- Undo / Redo buttons -->
-            <div style="display:flex; align-items:center; gap: 4px; margin-left: 6px;">
+            <div class="header-undo-group" style="display:flex; align-items:center; gap: 4px; margin-left: 6px;">
                 <button id="undoBtn" class="btn-secondary" onclick="performUndo()" title="Undo (Ctrl+Z)" disabled style="opacity:0.4; padding:6px 12px; font-size:0.85em;">↩️ Undo</button>
                 <button id="redoBtn" class="btn-secondary" onclick="performRedo()" title="Redo (Ctrl+Y)" disabled style="opacity:0.4; padding:6px 12px; font-size:0.85em;">↪️ Redo</button>
             </div>
 
-            <button class="btn-secondary" style="margin-left:6px;" onclick="openTagsModal()">Tags</button>
-            <button class="btn-secondary" id="navSubscriptionsBtn" style="margin-left:6px; display:none;" onclick="openSubscriptionsModal()">🔄 Subscriptions</button>
-            <button class="btn-secondary" style="margin-left:6px;" onclick="openAnalyticsPage()">📊 Analytics</button>
-            <button class="btn-secondary" style="margin-left:6px;" onclick="openHistoryModal()">📜 History</button>
-            <button class="btn-secondary" style="margin-left:6px;" onclick="openSettingsModal()">⚙️ Settings</button>
+            <div class="header-nav-group">
+                <button class="btn-secondary" style="margin-left:6px;" onclick="openTagsModal()">Tags</button>
+                <button class="btn-secondary" id="navSubscriptionsBtn" style="margin-left:6px; display:none;" onclick="openSubscriptionsModal()">🔄 Subscriptions</button>
+                <button class="btn-secondary" style="margin-left:6px;" onclick="openAnalyticsPage()">📊 Analytics</button>
+                <button class="btn-secondary" style="margin-left:6px;" onclick="openHistoryModal()">📜 History</button>
+                <button class="btn-secondary" style="margin-left:6px;" onclick="openSettingsModal()">⚙️ Settings</button>
+            </div>
 
-            <div style="margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div class="header-actions-group" style="margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                 <span id="uploadStatusBadge" class="upload-status-badge" title="External backup sync status" onclick="openSettingsModal()"></span>
                 <span id="save-status"></span>
                 <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
                 <button class="btn-secondary" onclick="document.getElementById('importFile').click()">📥 Import
                     (Sync)</button>
                 <button class="btn-secondary" onclick="exportJSON()">📤 Export Copy</button>
+                <button type="button" class="btn-secondary footer-hide-btn header-hide-btn" onclick="toggleTopBar(false)" title="Hide Top Bar">
+                    <span>▲ Hide Bar</span>
+                </button>
             </div>
         </header>
+        <button id="showHeaderBtn" class="floating-corner-btn" onclick="toggleTopBar(true)" style="display:none;" title="Show Top Bar">
+            <span>▼</span>
+            <span>Show Top Bar</span>
+        </button>
 
         <div id="dashScrollWrapper">
             <div id="dashTopStats" class="top-stats-container">
@@ -2693,7 +2838,7 @@
                     <label style="font-size:0.85em; font-weight:bold; color:#aaa; display:block; margin-bottom:4px;">Loan Name / Source:</label>
                     <input type="text" id="loanNameInput" placeholder="e.g. Bank Loan, Borrowed from Alex, Equipment Loan" style="width:100%; padding:10px;">
                 </div>
-                <div style="display:flex; gap:10px;">
+                <div class="loan-form-row" style="display:flex; gap:10px;">
                     <div style="flex:1;">
                         <label style="font-size:0.85em; font-weight:bold; color:#aaa; display:block; margin-bottom:4px;">Loan Amount (₾):</label>
                         <input type="number" id="loanAmountInput" placeholder="0.00" class="num-input" style="width:100%; padding:10px;" oninput="updateLoanPreview()">
@@ -2703,7 +2848,7 @@
                         <select id="loanMonthSelect" style="width:100%; padding:10px; font-weight:bold;"></select>
                     </div>
                 </div>
-                <div style="display:flex; gap:10px;">
+                <div class="loan-form-row" style="display:flex; gap:10px;">
                     <div style="flex:1;">
                         <label style="font-size:0.85em; font-weight:bold; color:#aaa; display:block; margin-bottom:4px;">Monthly Payback (₾/mo):</label>
                         <input type="number" id="loanMonthlyPaybackInput" placeholder="e.g. 200" class="num-input" style="width:100%; padding:10px;" oninput="updateLoanPreview()">
@@ -3869,7 +4014,7 @@
                                 <strong style="font-size:1.15em;">${escapeHtml(p.name)}</strong>
                                 ${p.tag ? `<span class="tag-badge" style="font-size:0.75em; padding:2px 7px;">${escapeHtml(p.tag)}</span>` : ''}
                             </div>
-                            <div style="display:flex; align-items:center; gap:12px; margin-left:auto;">
+                            <div class="piggy-card-controls" style="display:flex; align-items:center; gap:12px; margin-left:auto;">
                                 <div style="font-size:1.35em; font-weight:bold; color:var(--accent); white-space:nowrap;">${fmt(p.balance)}₾</div>
                                 <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
                                     <input type="text" class="num-input" id="piggyVal-${p.id}" placeholder="₾" style="width:65px;">
@@ -4598,6 +4743,20 @@
 
         function getActiveItemsArray() { return activeMonth === 'LongTerm' ? state.longTerm.items : state.years[currentYear][activeMonth].items; }
 
+        let topBarHidden = false;
+
+        function toggleTopBar(show) {
+            topBarHidden = !show;
+            let header = document.getElementById('mainHeader');
+            let btn = document.getElementById('showHeaderBtn');
+            if (header) {
+                header.style.display = show ? 'flex' : 'none';
+            }
+            if (btn) {
+                btn.style.display = show ? 'none' : 'flex';
+            }
+        }
+
         let footerAddEntryHidden = false;
 
         function toggleFooterAddEntry(show) {
@@ -4627,7 +4786,7 @@
                 document.getElementById('salaryOverrideContainer').style.display = 'none';
             } else {
                 document.getElementById('pageMonthTitle').innerText = `${month} ${currentYear} Planning`;
-                document.getElementById('salaryOverrideContainer').style.display = 'block';
+                document.getElementById('salaryOverrideContainer').style.display = '';
                 document.getElementById('pageSalary').value = state.years[currentYear][month].salary || '';
             }
 
@@ -5411,7 +5570,7 @@
                         let pctOfMax = Math.max(20, (val / maxVal) * 100);
                         let label = groupBy === 'tag' ? key : (groupBy === 'month' ? key : 'Color Group');
                         pyramidHtml += `
-                        <div style="width: ${pctOfMax}%; min-width: 220px; background: ${colors[key]}; padding: 10px 16px; border-radius: 6px; display:flex; justify-content:space-between; align-items:center; color: white; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); box-shadow: 0 4px 8px rgba(0,0,0,0.25);">
+                        <div style="width: ${pctOfMax}%; min-width: 140px; max-width: 100%; box-sizing: border-box; background: ${colors[key]}; padding: 10px 16px; border-radius: 6px; display:flex; justify-content:space-between; align-items:center; color: white; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); box-shadow: 0 4px 8px rgba(0,0,0,0.25);">
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <span style="background:rgba(0,0,0,0.3); padding:2px 6px; border-radius:3px; font-size:0.85em;">#${rIdx + 1}</span>
                                 <span>${label}</span>
